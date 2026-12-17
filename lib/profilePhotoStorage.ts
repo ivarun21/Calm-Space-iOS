@@ -30,18 +30,22 @@ export function randomProfilePictureIndex(count: number = PROFILE_PICTURE_COUNT)
   return Math.floor(Math.random() * Math.max(1, count));
 }
 
-// pic1-9 are male, pic10-18 female, same professions in the same order.
+// pic1-9 are male professions, pic10-18 female, same order.
+// pic19 is the smart boy and pic20 the smart girl, so each side
+// of the toggle shows 10 photos.
 export const PROFILE_PICTURES_PER_GENDER = 9;
 export type ProfilePhotoGender = 'male' | 'female';
 
+const MALE_INDICES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 18];
+const FEMALE_INDICES = [9, 10, 11, 12, 13, 14, 15, 16, 17, 19];
+
 export function genderForProfilePictureIndex(index: number): ProfilePhotoGender {
-  return index >= PROFILE_PICTURES_PER_GENDER ? 'female' : 'male';
+  return FEMALE_INDICES.includes(index) ? 'female' : 'male';
 }
 
 /** Global indices shown for one side of the Male/Female toggle. */
 export function profilePictureIndicesForGender(gender: ProfilePhotoGender): number[] {
-  const start = gender === 'female' ? PROFILE_PICTURES_PER_GENDER : 0;
-  return Array.from({ length: PROFILE_PICTURES_PER_GENDER }, (_, i) => start + i);
+  return [...(gender === 'female' ? FEMALE_INDICES : MALE_INDICES)];
 }
 
 // Profession order inside each gender block (pic1-9 male, pic10-18 female).

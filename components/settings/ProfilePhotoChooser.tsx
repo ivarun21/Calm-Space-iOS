@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 import { Colors } from '@/constants/Colors';
 import { profilePics } from '@/constants/ProfilePhotos';
 import {
@@ -26,6 +26,13 @@ export function ProfilePhotoChooser({ visible, selectedIndex, onSelect, onClose 
   }, [visible, selectedIndex]);
 
   const indices = profilePictureIndicesForGender(gender);
+
+  // Fixed square size for every photo: 3 small circles per row on any
+  // phone. Percentage width + aspectRatio stretched photos into tall
+  // pills on device, so width and height are set explicitly here.
+  const { width: windowWidth } = useWindowDimensions();
+  const contentWidth = Math.min(windowWidth * 0.92, 340) - 48;
+  const circleSize = Math.max(64, Math.min(84, Math.floor((contentWidth - 32) / 3)));
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
@@ -60,10 +67,19 @@ export function ProfilePhotoChooser({ visible, selectedIndex, onSelect, onClose 
                     accessibilityLabel={`Profile photo ${index + 1}`}
                     accessibilityState={{ selected: selectedIndex === index }}
                   >
-                    <Image
-                      source={profilePics[index]}
-                      style={[styles.picOption, selectedIndex === index && styles.selectedPicOption]}
-                    />
+                    <View
+                      style={[
+                        styles.picCircle,
+                        { width: circleSize, height: circleSize, borderRadius: circleSize / 2 },
+                        selectedIndex === index && styles.selectedPicCircle,
+                      ]}
+                    >
+                      <Image
+                        source={profilePics[index]}
+                        style={styles.picImage}
+                        resizeMode="cover"
+                      />
+                    </View>
                   </Pressable>
                 ))}
               </View>
@@ -157,17 +173,20 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  picOption: {
-    width: '90%',
-    maxWidth: 72,
-    aspectRatio: 1,
-    borderRadius: 999,
+  // Proper circle: explicit equal width/height (set inline from the
+  // screen width), clipped so the square photo fills the circle and
+  // face plus clothes/profession stay clearly visible.
+  picCircle: {
+    overflow: 'hidden',
     borderWidth: 2,
     borderColor: Colors.border,
-    marginHorizontal: 4,
-    resizeMode: 'cover',
+    backgroundColor: Colors.accentLight,
   },
-  selectedPicOption: {
+  picImage: {
+    width: '100%',
+    height: '100%',
+  },
+  selectedPicCircle: {
     borderColor: Colors.primary,
     borderWidth: 3,
   },

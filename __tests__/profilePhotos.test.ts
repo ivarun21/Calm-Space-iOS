@@ -12,12 +12,12 @@ const root = path.join(__dirname, '..');
 const read = (p: string) => fs.readFileSync(path.join(root, p), 'utf8');
 
 describe('profile photos', () => {
-  it('shared list has all 18 pics in order, index 0 is pic1', () => {
+  it('shared list has all 20 pics in order, index 0 is pic1', () => {
     const list = read('constants/ProfilePhotos.ts');
     const pics = [...list.matchAll(/profile\/pic(\d+)\.png/g)].map((m) => Number(m[1]));
-    expect(pics).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]);
-    expect(PROFILE_PICTURE_COUNT).toBe(18);
-    for (let i = 1; i <= 18; i++) {
+    expect(pics).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]);
+    expect(PROFILE_PICTURE_COUNT).toBe(20);
+    for (let i = 1; i <= 20; i++) {
       expect(fs.existsSync(path.join(root, `assets/images/profile/pic${i}.png`))).toBe(true);
     }
   });
@@ -77,13 +77,25 @@ describe('profile photos', () => {
     expect(read('lib/profilePhotoStorage.ts')).not.toContain('PROFILE_PICTURE_COUNT = 18');
   });
 
-  it('male is indices 0-8 and female 9-17', () => {
-    expect(profilePictureIndicesForGender('male')).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8]);
-    expect(profilePictureIndicesForGender('female')).toEqual([9, 10, 11, 12, 13, 14, 15, 16, 17]);
+  it('male is pic1-9 plus smart boy, female pic10-18 plus smart girl', () => {
+    expect(profilePictureIndicesForGender('male')).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 18]);
+    expect(profilePictureIndicesForGender('female')).toEqual([9, 10, 11, 12, 13, 14, 15, 16, 17, 19]);
     expect(genderForProfilePictureIndex(0)).toBe('male');
     expect(genderForProfilePictureIndex(8)).toBe('male');
+    expect(genderForProfilePictureIndex(18)).toBe('male');
     expect(genderForProfilePictureIndex(9)).toBe('female');
     expect(genderForProfilePictureIndex(17)).toBe('female');
+    expect(genderForProfilePictureIndex(19)).toBe('female');
+  });
+
+  it('chooser shows small fixed circles, 3 per row', () => {
+    const chooser = read('components/settings/ProfilePhotoChooser.tsx');
+    expect(chooser).toContain('indices.slice(rowIdx * 3, rowIdx * 3 + 3)');
+    expect(chooser).toContain('width: circleSize, height: circleSize');
+    expect(chooser).toContain('borderRadius: circleSize / 2');
+    expect(chooser).toContain("overflow: 'hidden'");
+    expect(chooser).toContain('resizeMode="cover"');
+    expect(chooser).not.toContain("width: '90%'");
   });
 
   it('every photo chooser has the Male/Female toggle', () => {
