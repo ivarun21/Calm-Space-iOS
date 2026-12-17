@@ -1,0 +1,174 @@
+{
+  "expo": {
+    "name": "Calm Space",
+    "version": "2.0.0",
+    "icon": "./assets/images/logo2.png",
+    "scheme": "calmspace",
+    "userInterfaceStyle": "light",
+    "updates": {
+      "enabled": false
+    },
+    "runtimeVersion": "1.0.1",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.calmspace.helpdeskapp",
+      "buildNumber": "20",
+      "icon": "./assets/images/icon-ios.png",
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "remote-notification"
+        ],
+        "NSPhotoLibraryUsageDescription": "Calm Space lets you choose a photo or video from your library to share in community posts and learning resources.",
+        "NSLocationWhenInUseUsageDescription": "Calm Space uses your location only when you share it during an SOS emergency so help can reach you.",
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "privacyManifests": {
+        "NSPrivacyTracking": false,
+        "NSPrivacyTrackingDomains": [],
+        "NSPrivacyCollectedDataTypes": [],
+        "NSPrivacyAccessedAPITypes": [
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryUserDefaults",
+            "NSPrivacyAccessedAPITypeReasons": [
+              "CA92.1"
+            ]
+          },
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryFileTimestamp",
+            "NSPrivacyAccessedAPITypeReasons": [
+              "C617.1"
+            ]
+          },
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategorySystemBootTime",
+            "NSPrivacyAccessedAPITypeReasons": [
+              "35F9.1"
+            ]
+          },
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryDiskSpace",
+            "NSPrivacyAccessedAPITypeReasons": [
+              "E174.1"
+            ]
+          }
+        ]
+      }
+    },
+    "android": {
+      "package": "com.calmspace.helpdeskapp",
+      "versionCode": 20,
+      "permissions": [
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.VIBRATE"
+      ],
+      "blockedPermissions": [
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.ACCESS_BACKGROUND_LOCATION",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/logo2.png",
+        "backgroundColor": "#FFFFFF"
+      },
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "data": [
+            {
+              "scheme": "calmspace"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ],
+      "allowBackup": false,
+      "jsEngine": "hermes",
+      "softwareKeyboardLayoutMode": "resize"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/logo2.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "compileSdkVersion": 36,
+            "targetSdkVersion": 36,
+            "minSdkVersion": 24
+          }
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/logo2.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#FFFFFF"
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/logo2.png",
+          "color": "#7452C2",
+          "mode": "production",
+          "androidMode": "default",
+          "androidCollapsedTitle": "Calm Spaces"
+        }
+      ],
+      "expo-audio",
+      "expo-video",
+      "expo-secure-store",
+      "expo-asset",
+      "@react-native-community/datetimepicker",
+      "expo-image",
+      "expo-localization",
+      "expo-sharing",
+      "./plugins/withNetworkSecurityConfig",
+      "./plugins/withProguardRules",
+      "./plugins/withForceLightTheme",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Calm Space uses your location only when you share it during an SOS emergency so help can reach you."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Calm Space lets you choose a photo or video from your library to share in community posts and learning resources.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "splash": {
+      "image": "./assets/images/logo2.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFFFFF"
+    },
+    "extra": {
+      "router": {},
+      "expoPushProjectId": "346bfa06-6746-4ad2-8bd2-54bfed189daa"
+    },
+    "owner": "helpdeskcalms-organization",
+    "jsEngine": "hermes"
+  }
+}
